@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 20% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 15% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 15% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 280 100% 70%;
+    --primary-foreground: 240 20% 4%;
+
+    --secondary: 200 100% 60%;
+    --secondary-foreground: 240 20% 4%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 240 20% 4%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 15%;
+    --ring: 280 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Custom game colors */
+    --cosmic-purple: 280 100% 70%;
+    --cosmic-blue: 220 100% 60%;
+    --cosmic-cyan: 190 100% 60%;
+    --cosmic-gold: 45 100% 60%;
+    --cosmic-pink: 330 100% 70%;
+    --cosmic-green: 160 100% 50%;
+
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(280 100% 70% / 0.8), hsl(220 100% 60% / 0.8));
+    --gradient-card: linear-gradient(180deg, hsl(240 15% 12%), hsl(240 15% 6%));
+    --gradient-glow: radial-gradient(circle, hsl(280 100% 70% / 0.3), transparent 70%);
+
+    /* Shadows */
+    --shadow-glow-purple: 0 0 30px hsl(280 100% 70% / 0.5);
+    --shadow-glow-cyan: 0 0 30px hsl(190 100% 60% / 0.5);
+    --shadow-glow-gold: 0 0 30px hsl(45 100% 60% / 0.5);
+
+    /* Fonts */
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+
+    --sidebar-background: 240 15% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 280 100% 70%;
+    --sidebar-primary-foreground: 240 20% 4%;
+    --sidebar-accent: 240 10% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 15% 20%;
+    --sidebar-ring: 280 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient-cosmic {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--cosmic-purple)), hsl(var(--cosmic-cyan)));
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--cosmic-gold)), hsl(var(--cosmic-pink)));
+  }
+
+  .bg-cosmic-gradient {
+    background: linear-gradient(135deg, hsl(var(--cosmic-purple) / 0.2), hsl(var(--cosmic-blue) / 0.2));
+  }
+
+  .glow-purple {
+    box-shadow: var(--shadow-glow-purple);
+  }
+
+  .glow-cyan {
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  .card-cosmic {
+    @apply relative overflow-hidden rounded-xl border border-border/50;
+    background: var(--gradient-card);
+  }
+
+  .card-cosmic::before {
+    content: '';
+    @apply absolute inset-0 opacity-50;
+    background: var(--gradient-glow);
+    pointer-events: none;
+  }
+
+  .btn-cosmic {
+    @apply relative overflow-hidden px-8 py-4 rounded-lg font-display font-bold text-lg uppercase tracking-wider;
+    background: var(--gradient-cosmic);
+    transition: all 0.3s ease;
+  }
+
+  .btn-cosmic:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-rotate-slow {
+    animation: rotateSlow 20s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
